@@ -4743,7 +4743,7 @@ int power_control_init(struct kbase_device *kbdev)
 
 	for (i = 0; i < BASE_MAX_NR_CLOCKS_REGULATORS; i++) {
 		kbdev->resets[i] = __of_reset_control_get(kbdev->dev->of_node, NULL, i,
-							false, false);
+							false, false, true);
 		if (IS_ERR_OR_NULL(kbdev->resets[i])) {
 			err = PTR_ERR(kbdev->resets[i]);
 			kbdev->resets[i] = NULL;
