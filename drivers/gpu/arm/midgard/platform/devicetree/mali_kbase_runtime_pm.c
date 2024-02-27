@@ -34,7 +34,7 @@ static void enable_gpu_power_control(struct kbase_device *kbdev)
 {
 	unsigned int i;
 
-#if defined(CONFIG_REGULATOR)
+#if (defined(CONFIG_REGULATOR) && (!IS_REGULATOR_ALWAYS_ON))
 	for (i = 0; i < kbdev->nr_regulators; i++) {
 		if (WARN_ON(kbdev->regulators[i] == NULL))
 			;
@@ -78,7 +78,7 @@ static void disable_gpu_power_control(struct kbase_device *kbdev)
 			WARN_ON(reset_control_assert(kbdev->resets[i]));
 	};
 
-#if defined(CONFIG_REGULATOR)
+#if (defined(CONFIG_REGULATOR) && (!IS_REGULATOR_ALWAYS_ON))
 	for (i = 0; i < kbdev->nr_regulators; i++) {
 		if (WARN_ON(kbdev->regulators[i] == NULL))
 			;
