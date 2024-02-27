@@ -89,12 +89,12 @@ config MALI_CSF_SUPPORT
 config MALI_DEVFREQ
 	bool "Enable devfreq support for Mali"
 	depends on MALI_MIDGARD && PM_DEVFREQ
-	select DEVFREQ_GOV_SIMPLE_ONDEMAND
+	select DEVFREQ_GOV_PERFORMANCE
 	default y
 	help
 	  Support devfreq for Mali.
 
-	  Using the devfreq framework and, by default, the simple on-demand
+	  Using the devfreq framework and, by default, the performance
 	  governor, the frequency of Mali will be dynamically selected from the
 	  available OPPs.
 

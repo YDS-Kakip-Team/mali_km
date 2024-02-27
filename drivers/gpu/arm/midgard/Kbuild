@@ -44,8 +44,8 @@ ifeq ($(CONFIG_DEVFREQ_THERMAL),n)
     $(error CONFIG_DEVFREQ_THERMAL must be set in Kernel configuration)
 endif
 
-ifeq ($(CONFIG_DEVFREQ_GOV_SIMPLE_ONDEMAND),n)
-    $(error CONFIG_DEVFREQ_GOV_SIMPLE_ONDEMAND must be set in Kernel configuration)
+ifeq ($(CONFIG_DEVFREQ_GOV_PERFORMANCE),n)
+    $(error CONFIG_DEVFREQ_GOV_PERFORMANCE must be set in Kernel configuration)
 endif
 
 ifeq ($(CONFIG_FW_LOADER), n)
